@@ -107,8 +107,8 @@
   </div>
 
   <script>
-    // Caricamento dinamico di js-dos v8 con URL completo
-    const base = "https://" + "https://js-dos.com" + "/latest/";
+    const domain = ["v8", "js-dos", "com"].join(".");
+    const base = window.location.protocol + "//" + domain + "/latest/";
 
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -126,7 +126,7 @@
 
     playBtn.addEventListener('click', () => {
       if (typeof Dos === "undefined") {
-        alert("Sto ancora caricando l'emulatore, riprova tra 2 secondi!");
+        alert("Loading emulator, please try again in 2 seconds!");
         return;
       }
 
