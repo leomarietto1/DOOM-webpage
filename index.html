@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOOM (1993)</title>
   
-  <!-- Importa js-dos -->
   <link rel="stylesheet" href="https://js-dos.com">
   <script src="https://js-dos.com"></script>
 
@@ -20,15 +19,13 @@
       background-color: #000000;
       color: #ffffff;
       font-family: 'Courier New', Courier, monospace;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
     }
 
-    /* Schermata iniziale */
     #start-screen {
       display: flex;
       flex-direction: column;
@@ -37,17 +34,14 @@
       padding: 20px;
     }
 
-    /* Il vero logo DOOM */
     #real-doom-logo {
       width: 100%;
       max-width: 480px;
       height: auto;
       display: block;
       user-select: none;
-      filter: drop-shadow(0 0 25px rgba(255, 60, 0, 0.25));
     }
 
-    /* Pulsante PLAY minimalista */
     #play-btn {
       background-color: #8b0000;
       color: #ffffff;
@@ -67,27 +61,22 @@
       border-color: #ffaa00;
       color: #ffdd00;
       transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(255, 60, 0, 0.7);
     }
 
-    #play-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Contenitore del gioco */
     #game-wrapper {
       display: none;
       flex-direction: column;
       align-items: center;
-      width: 100%;
+      width: 95vw;
       max-width: 960px;
-      padding: 10px;
     }
 
+    /* Altezza esplicita per evitare lo schermo nero */
     #dos-container {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      max-height: 82vh;
+      height: 600px;
+      max-height: 80vh;
+      background: #111;
     }
 
     .controls-hint {
@@ -105,13 +94,11 @@
 </head>
 <body>
 
-  <!-- 1. SCHERMATA INIZIALE -->
   <div id="start-screen">
     <img id="real-doom-logo" src="doom-logo.png" alt="DOOM">
     <button id="play-btn">PLAY</button>
   </div>
 
-  <!-- 2. SCHERMATA DI GIOCO -->
   <div id="game-wrapper">
     <div id="dos-container"></div>
     <div class="controls-hint">
@@ -134,7 +121,7 @@
       gameWrapper.style.display = 'flex';
 
       Dos(dosContainer, {
-        url: "doom_shareware.jsdos",
+        url: "./doom_shareware.jsdos",
         autoStart: true,
         theme: "dark"
       });
