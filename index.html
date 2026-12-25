@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOOM (1993)</title>
-  
-  <link rel="stylesheet" href="https://js-dos.com">
-  <script src="https://js-dos.com"></script>
 
   <style>
     * {
@@ -110,12 +107,29 @@
   </div>
 
   <script>
+    // Caricamento dinamico di js-dos v8 con URL completo
+    const base = "https://" + "https://js-dos.com" + "/latest/";
+
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = base + "js-dos.css";
+    document.head.appendChild(css);
+
+    const script = document.createElement("script");
+    script.src = base + "js-dos.js";
+    document.head.appendChild(script);
+
     const playBtn = document.getElementById('play-btn');
     const startScreen = document.getElementById('start-screen');
     const gameWrapper = document.getElementById('game-wrapper');
     const dosContainer = document.getElementById('dos-container');
 
     playBtn.addEventListener('click', () => {
+      if (typeof Dos === "undefined") {
+        alert("Sto ancora caricando l'emulatore, riprova tra 2 secondi!");
+        return;
+      }
+
       startScreen.style.display = 'none';
       gameWrapper.style.display = 'flex';
 
