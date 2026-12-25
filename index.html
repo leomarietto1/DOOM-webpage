@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOOM (1993)</title>
+  
+  <!-- Importa js-dos -->
+  <link rel="stylesheet" href="https://js-dos.com">
+  <script src="https://js-dos.com"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Schermata iniziale */
+    #start-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 45px;
+      padding: 20px;
+    }
+
+    /* Il vero logo DOOM */
+    #real-doom-logo {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      user-select: none;
+      filter: drop-shadow(0 0 25px rgba(255, 60, 0, 0.25));
+    }
+
+    /* Pulsante PLAY minimalista */
+    #play-btn {
+      background-color: #8b0000;
+      color: #ffffff;
+      border: 3px solid #ff2a00;
+      padding: 15px 55px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.7rem;
+      font-weight: bold;
+      letter-spacing: 5px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.15s ease;
+    }
+
+    #play-btn:hover {
+      background-color: #cc0000;
+      border-color: #ffaa00;
+      color: #ffdd00;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 60, 0, 0.7);
+    }
+
+    #play-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Contenitore del gioco */
+    #game-wrapper {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 960px;
+      padding: 10px;
+    }
+
+    #dos-container {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 82vh;
+    }
+
+    .controls-hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #777777;
+      text-align: center;
+    }
+
+    .controls-hint span {
+      color: #cc0000;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. SCHERMATA INIZIALE -->
+  <div id="start-screen">
+    <img id="real-doom-logo" src="doom-logo.png" alt="DOOM">
+    <button id="play-btn">PLAY</button>
+  </div>
+
+  <!-- 2. SCHERMATA DI GIOCO -->
+  <div id="game-wrapper">
+    <div id="dos-container"></div>
+    <div class="controls-hint">
+      <span>FRECCE</span> Muovi &nbsp;|&nbsp; 
+      <span>CTRL</span> Spara &nbsp;|&nbsp; 
+      <span>SPAZIO</span> Apri porte &nbsp;|&nbsp; 
+      <span>1-7</span> Armi &nbsp;|&nbsp; 
+      <span>ESC</span> Menu
+    </div>
+  </div>
+
+  <script>
+    const playBtn = document.getElementById('play-btn');
+    const startScreen = document.getElementById('start-screen');
+    const gameWrapper = document.getElementById('game-wrapper');
+    const dosContainer = document.getElementById('dos-container');
+
+    playBtn.addEventListener('click', () => {
+      startScreen.style.display = 'none';
+      gameWrapper.style.display = 'flex';
+
+      Dos(dosContainer, {
+        url: "doom_shareware.jsdos",
+        autoStart: true,
+        theme: "dark"
+      });
+    });
+  </script>
+
+</body>
+</html>
